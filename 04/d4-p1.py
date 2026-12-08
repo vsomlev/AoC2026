@@ -1,15 +1,5 @@
 from itertools import batched
 
-"""
-rgbrgbrgbr  rgb     3
-?rv         vr      2
-o??v???y    ovyvo   5
-??bg?v??    bvbg    4
-??b?????    b       1
-???         r       1
-SUM                 16
-"""
-
 def flatten_into_pattern(rows, fold_dim):
     # find the unique symbols in each column of the rows
     # if found, return the list of symbols that satisfy each column
