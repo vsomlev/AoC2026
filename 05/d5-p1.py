@@ -1,4 +1,3 @@
-from math import floor
 from itertools import product
 
 def parse_cmd(cmd):

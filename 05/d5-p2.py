@@ -17,16 +17,16 @@ def parse_cmds(cmds_text):
 
 def start_loop(cmds_text):
     cmds = parse_cmds(cmds_text)
-    found = {0}
-    todo = [0]
-    while todo:
-        a = todo.pop()
+    numbers_found = {0}
+    numbers_todo = [0]
+    while numbers_todo:
+        a = numbers_todo.pop()
         for cmd in cmds:
             b = cmd(a)
-            if b not in found:
-                found.add(b)
-                todo.append(b)
-    return sum(found)
+            if b not in numbers_found:
+                numbers_found.add(b)
+                numbers_todo.append(b)
+    return sum(numbers_found)
 
 print("Result", start_loop("[9] [*9] [/2] [1->9] [oct] [bksp]"), "expected 35332647")
 print("Result", start_loop("[1->9] [oct] [*9] [3] [0->9] [bksp] [/2] [*8] [7]"), "expected 40426197")
