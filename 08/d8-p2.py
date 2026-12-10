@@ -18,29 +18,27 @@ input_p1 = ("mrsnwqfb", 1631, 16)
 input_test = ("abcde", 60, 8)
 
 def calc(input):
-    seed, pwd_start, pwd_len = input
+    string, pwd_start, pwd_len = input
     pwd_start += 100000000000000
-    seed_len = len(seed)
+    seed_len = len(string)
     fut_iter = first_longer_than(pwd_start, seed_len)
     for i in range(1, pwd_start):
-        slice = seed[(i-1):(i-1+i)]
+        slice = string[(i-1):(i-1+i)]
         slice = slice[::-1]
-        seed += slice
-        if len(seed)>fut_iter*2:
+        string += slice
+        if len(string)>fut_iter*2:
             """
-            At this length the string is long enough to contain the slice,
+            At this length the string is long enough to contain the slice
             that will be used for creating the target string length in the future.
             Now we need to calculate where within the current string is the
             password located.
             """
             offset = pwd_start - 1 - slen(fut_iter-1, seed_len)
             answer_end = 2*fut_iter - 2 - offset
-            answer = seed[answer_end-pwd_len+1:answer_end+1]
-            print("answer? (reversed?)", answer)
-
-            return answer
+            answer = string[answer_end-pwd_len+1:answer_end+1]
+            return answer[::-1]
 
 res = calc(input_test)
-print("Test", res, "expected edebcaac", (res=="edebcaac" or res[::-1]=="edebcaac"))
+print("Test", res, "expected edebcaac", res=="edebcaac")
 res = calc(input_p1)
-print("Part2", res, "expected smbwqfsnrsmbfqnw", (res=="smbwqfsnrsmbfqnw" or res[::-1]=="smbwqfsnrsmbfqnw"))
+print("Part2", res, "expected smbwqfsnrsmbfqnw", res=="smbwqfsnrsmbfqnw")
