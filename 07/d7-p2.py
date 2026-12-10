@@ -1,5 +1,7 @@
 from itertools import combinations
 
+exit("wrong idea, does not work")
+
 input = """A is at 10606,13707
 B is +17,-161 from A
 C is -91,+60 from D
@@ -56,6 +58,7 @@ for rule in input.splitlines():
         _, a, _, b = rest.split(" ")
         locs[place].append(("mid", a, b))
         # reverse of between (a-loc-b)
+        # point from "pointing", because A and B point at C
         if a not in locs: locs[a]=[]
         if b not in locs: locs[b]=[]
         locs[a].append(("point", b, place))
@@ -63,7 +66,7 @@ for rule in input.splitlines():
 
 #for k,v in locs.items(): print(k,v)
 
-def _get_alias(r1, r2):
+def _find_alias(r1, r2):
     if r1[0]!=r2[0]: return None, None
     if r1[0]=='@' or r2[0]=='@': return None, None
     if r1[0]=='rel' and r1[1]==r2[1] and r1[2]==r2[2]:
@@ -81,16 +84,18 @@ def _get_alias(r1, r2):
 
     return None, None
 
-# TODO: detect aliases
+# detect aliases
 aliases = set()
 for place, coords in locs.items():
     if len(coords)==1: continue
     for a,b in combinations(coords, 2):
         #print("COMBO", a,b)
-        alias1, alias2 = _get_alias(a, b)
+        alias1, alias2 = _find_alias(a, b)
         if alias1 and alias2:
             aliases.add((alias1, alias2))
+
 print("Found aliases", len(aliases))
+print(aliases)
 for a in aliases:
     alias1 = a[0]
     alias2 = a[1]
@@ -128,7 +133,7 @@ while True:
                     y = loc[2] + other_loc[1]
                     resolved[place] = (x, y)
                     newly_resolved.add(place)
-                    print("resolved", place, resolved[place], "from", loc)
+                    #print("resolved", place, resolved[place], "from", loc)
             if loc[0]=="mid":
                 other_place_1 = loc[1]
                 other_place_2 = loc[2]
@@ -137,7 +142,7 @@ while True:
                     other_loc_2 = resolved[other_place_2]
                     resolved[place] = _mid(other_loc_1, other_loc_2)
                     newly_resolved.add(place)
-                    print("resolved", place, resolved[place], "from", loc)
+                    #print("resolved", place, resolved[place], "from", loc)
             if loc[0]=="point":
                 other_place_1 = loc[1]
                 other_place_2 = loc[2]
@@ -146,22 +151,22 @@ while True:
                     other_loc_2 = resolved[other_place_2]
                     resolved[place] = _pointing(other_loc_1, other_loc_2)
                     newly_resolved.add(place)
-                    print("resolved", place, resolved[place], "from", loc)
+                    #print("resolved", place, resolved[place], "from", loc)
             if loc[0]=='alias':
-                other_place = loc[1]
+                other_place = loc[2]
                 if other_place in resolved:
                     other_loc = resolved[other_place]
                     resolved[place] = other_loc
                     newly_resolved.add(place)
-                    print("resolved", loc, "to", other_loc)
+                    #print("resolved", loc, "to", other_loc)
 
     for nr in newly_resolved:
         locs.pop(nr)
     if len(locs)==0:
         break
     breaker +=1
-    #print("currently resolved", len(resolved), "left", len(locs))
-    if breaker==1000:
+    print("currently resolved", len(resolved), "left", len(locs))
+    if breaker==50000:
         print("-----------")
         #print(resolved)
         print("-----------")
@@ -169,13 +174,9 @@ while True:
         print("-----------")
         break
     if "TBMM" in resolved:
+        # X is actually TBMM
         print("AY CARAMBA", resolved["TBMM"])
         break
 
 #for k,v in resolved.items(): print(k,v)
 print("finally resolved", len(resolved))
-
-
-"""
-X is actually TBMM
-"""
