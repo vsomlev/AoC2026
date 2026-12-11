@@ -22,21 +22,22 @@ def calc(input):
     pwd_start += 100000000000000
     seed_len = len(string)
     fut_iter = first_longer_than(pwd_start, seed_len)
-    for i in range(1, pwd_start):
+    i = 1
+    while len(string) <= fut_iter*2:
         slice = string[(i-1):(i-1+i)]
         slice = slice[::-1]
         string += slice
-        if len(string)>fut_iter*2:
-            """
-            At this length the string is long enough to contain the slice
-            that will be used for creating the target string length in the future.
-            Now we need to calculate where within the current string is the
-            password located.
-            """
-            offset = pwd_start - 1 - slen(fut_iter-1, seed_len)
-            answer_end = 2*fut_iter - 2 - offset
-            answer = string[answer_end-pwd_len+1:answer_end+1]
-            return answer[::-1]
+        i += 1
+    """
+    At this length the string is long enough to contain the slice
+    that will be used for creating the target string length in the future.
+    Now we need to calculate where within the current string is the
+    password located.
+    """
+    offset = pwd_start - 1 - slen(fut_iter-1, seed_len)
+    answer_end = 2*fut_iter - 2 - offset
+    answer = string[answer_end-pwd_len+1:answer_end+1]
+    return answer[::-1]
 
 res = calc(input_test)
 print("Test", res, "expected edebcaac", res=="edebcaac")

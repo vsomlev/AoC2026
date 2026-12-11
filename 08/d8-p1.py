@@ -6,7 +6,6 @@ def calc(input):
     seed, pwd_start, pwd_len = input
     for i in range(1, pwd_start):
         slice = seed[(i-1):(i-1+i)]
-        #print(i, "slice", slice) #, "seed", seed)
         slice = slice[::-1]
         seed += slice
     return seed[pwd_start-1:pwd_start-1+pwd_len]
